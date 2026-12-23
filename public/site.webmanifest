@@ -4,19 +4,20 @@
   "description": "Servicios garantizados de gasfitería, soldadura, electricidad básica y construcción general en Cauquenes y alrededores.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0B0F19",
-  "theme_color": "#0B0F19",
+  "background_color": "#000B1D",
+  "theme_color": "#000B1D",
   "lang": "es-CL",
   "icons": [
     {
-      "src": "/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml"
+      "src": "/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
     },
     {
-      "src": "/assets/JPVS.jpg",
-      "sizes": "1254x1254",
-      "type": "image/jpeg"
+      "src": "/favicon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }

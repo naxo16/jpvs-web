@@ -9,9 +9,9 @@ export function buildSchemaGraph(extraNodes: Record<string, unknown>[] = []) {
     url: `${SITE.url}/`,
     logo: {
       '@type': 'ImageObject',
-      url: `${SITE.url}${SITE.defaultImage}`,
-      width: 1254,
-      height: 1254,
+      url: `${SITE.url}/favicon-512x512.png`,
+      width: 512,
+      height: 512,
     },
     image: `${SITE.url}${SITE.defaultImage}`,
     description: SITE.defaultDescription,
