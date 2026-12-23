@@ -1,0 +1,22 @@
+{
+  "name": "JPVS Gasfiter - Servicios en Cauquenes",
+  "short_name": "JPVS Gasfiter",
+  "description": "Servicios garantizados de gasfitería, soldadura, electricidad básica y construcción general en Cauquenes y alrededores.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B0F19",
+  "theme_color": "#0B0F19",
+  "lang": "es-CL",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/assets/JPVS.jpg",
+      "sizes": "1254x1254",
+      "type": "image/jpeg"
+    }
+  ]
+}

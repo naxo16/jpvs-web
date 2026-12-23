@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jpvs-web.renkaidev.workers.dev/sitemap-index.xml
+Sitemap: https://jpvs.cl/sitemap-index.xml

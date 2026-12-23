@@ -1,189 +1,181 @@
 ---
+import { PILLARS } from '../data/site';
 ---
 <section class="py-section-gap-mobile md:py-section-gap-desktop bg-transparent border-b border-white/10 overflow-hidden" id="por-que">
   <div class="max-w-[1200px] mx-auto px-grid-gutter text-center">
-    <h2 class="font-headline-lg text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-on-surface mb-12 gs-why-header">¿Por qué elegirme?</h2>
-    
-    <div class="relative max-w-2xl mx-auto gs-carousel-container group/carousel">
-      <!-- Prev Button -->
-      <button class="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-12 h-12 flex items-center justify-center bg-secondary text-on-secondary rounded-full hover:bg-secondary-fixed transition-transform hover:scale-110 shadow-lg -translate-x-1/2 md:-translate-x-6" id="carousel-prev" aria-label="Anterior">
-        <span class="material-symbols-outlined text-[28px]">chevron_left</span>
+    <h2 class="font-headline-lg text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-on-surface mb-12" data-reveal>
+      ¿Por qué elegirme?
+    </h2>
+
+    <div class="relative max-w-2xl mx-auto carousel-root" role="region" aria-roledescription="carrusel" aria-label="Valores de JPVS Gasfiter">
+      <button
+        type="button"
+        class="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-12 h-12 flex items-center justify-center bg-secondary text-on-secondary rounded-full hover:bg-secondary-fixed transition-transform hover:scale-105 shadow-lg shadow-black/40 -translate-x-2 md:-translate-x-6 cursor-pointer"
+        id="carousel-prev"
+        aria-label="Valor anterior"
+      >
+        <span class="material-symbols-outlined text-[28px]" aria-hidden="true">chevron_left</span>
       </button>
-      
-      <!-- Carousel Track Container -->
-      <div class="overflow-hidden px-4 py-8 -my-8">
-        <!-- Carousel Track -->
-        <div class="flex" id="carousel-track">
-          
-          <!-- Item 1 -->
-          <div class="w-full flex-shrink-0 px-4 carousel-item">
-            <div class="flex flex-col items-center justify-center p-8 h-full bg-surface-container rounded-2xl border border-white/5 hover:-translate-y-3 hover:border-secondary/30 hover:shadow-[0_15px_40px_-10px_rgba(74,142,255,0.2)] transition-all duration-300 group cursor-grab active:cursor-grabbing">
-              <div class="w-24 h-24 rounded-full bg-secondary/10 flex items-center justify-center mb-6 text-secondary group-hover:scale-110 group-hover:bg-secondary group-hover:text-on-secondary transition-all duration-500 shadow-[inset_0_0_20px_rgba(0,0,0,0.2)]">
-                <span class="material-symbols-outlined text-[48px]">schedule</span>
+
+      <div class="overflow-hidden px-6 sm:px-8 py-4 select-none" id="carousel-viewport" style="touch-action: pan-y;">
+        <div class="flex transition-transform duration-300 ease-out" id="carousel-track">
+          {PILLARS.map((pillar) => (
+            <div class="w-full flex-shrink-0 px-2 sm:px-4 carousel-item">
+              <div class="flex flex-col items-center justify-center p-8 h-full bg-surface-container rounded-2xl border border-white/10 hover:border-secondary/40 hover:shadow-xl hover:shadow-black/40 transition-all duration-300 group cursor-grab active:cursor-grabbing">
+                <div class="w-20 h-20 rounded-full bg-secondary/10 flex items-center justify-center mb-5 text-secondary group-hover:bg-secondary group-hover:text-on-secondary transition-colors duration-300">
+                  <span class="material-symbols-outlined text-[40px]" aria-hidden="true">{pillar.icon}</span>
+                </div>
+                <h3 class="font-headline-md text-2xl md:text-3xl font-bold text-on-surface mb-2">
+                  {pillar.title}
+                </h3>
+                <p class="font-body-md text-base text-on-surface-variant max-w-md">
+                  {pillar.subtitle}
+                </p>
               </div>
-              <p class="font-headline-md text-2xl font-bold text-on-surface">Puntualidad</p>
             </div>
-          </div>
-          
-          <!-- Item 2 -->
-          <div class="w-full flex-shrink-0 px-4 carousel-item">
-            <div class="flex flex-col items-center justify-center p-8 h-full bg-surface-container rounded-2xl border border-white/5 hover:-translate-y-3 hover:border-secondary/30 hover:shadow-[0_15px_40px_-10px_rgba(74,142,255,0.2)] transition-all duration-300 group cursor-grab active:cursor-grabbing">
-              <div class="w-24 h-24 rounded-full bg-secondary/10 flex items-center justify-center mb-6 text-secondary group-hover:scale-110 group-hover:bg-secondary group-hover:text-on-secondary transition-all duration-500 shadow-[inset_0_0_20px_rgba(0,0,0,0.2)]">
-                <span class="material-symbols-outlined text-[48px]">cleaning_services</span>
-              </div>
-              <p class="font-headline-md text-2xl font-bold text-on-surface">Limpieza</p>
-            </div>
-          </div>
-          
-          <!-- Item 3 -->
-          <div class="w-full flex-shrink-0 px-4 carousel-item">
-            <div class="flex flex-col items-center justify-center p-8 h-full bg-surface-container rounded-2xl border border-white/5 hover:-translate-y-3 hover:border-secondary/30 hover:shadow-[0_15px_40px_-10px_rgba(74,142,255,0.2)] transition-all duration-300 group cursor-grab active:cursor-grabbing">
-              <div class="w-24 h-24 rounded-full bg-secondary/10 flex items-center justify-center mb-6 text-secondary group-hover:scale-110 group-hover:bg-secondary group-hover:text-on-secondary transition-all duration-500 shadow-[inset_0_0_20px_rgba(0,0,0,0.2)]">
-                <span class="material-symbols-outlined text-[48px]">verified_user</span>
-              </div>
-              <p class="font-headline-md text-2xl font-bold text-on-surface">Responsabilidad</p>
-            </div>
-          </div>
-          
-          <!-- Item 4 -->
-          <div class="w-full flex-shrink-0 px-4 carousel-item">
-            <div class="flex flex-col items-center justify-center p-8 h-full bg-surface-container rounded-2xl border border-white/5 hover:-translate-y-3 hover:border-secondary/30 hover:shadow-[0_15px_40px_-10px_rgba(74,142,255,0.2)] transition-all duration-300 group cursor-grab active:cursor-grabbing">
-              <div class="w-24 h-24 rounded-full bg-secondary/10 flex items-center justify-center mb-6 text-secondary group-hover:scale-110 group-hover:bg-secondary group-hover:text-on-secondary transition-all duration-500 shadow-[inset_0_0_20px_rgba(0,0,0,0.2)]">
-                <span class="material-symbols-outlined text-[48px]">speed</span>
-              </div>
-              <p class="font-headline-md text-2xl font-bold text-on-surface">Rapidez</p>
-            </div>
-          </div>
-          
-          <!-- Item 5 -->
-          <div class="w-full flex-shrink-0 px-4 carousel-item">
-            <div class="flex flex-col items-center justify-center p-8 h-full bg-surface-container rounded-2xl border border-white/5 hover:-translate-y-3 hover:border-secondary/30 hover:shadow-[0_15px_40px_-10px_rgba(74,142,255,0.2)] transition-all duration-300 group cursor-grab active:cursor-grabbing">
-              <div class="w-24 h-24 rounded-full bg-secondary/10 flex items-center justify-center mb-6 text-secondary group-hover:scale-110 group-hover:bg-secondary group-hover:text-on-secondary transition-all duration-500 shadow-[inset_0_0_20px_rgba(0,0,0,0.2)]">
-                <span class="material-symbols-outlined text-[48px]">visibility</span>
-              </div>
-              <p class="font-headline-md text-2xl font-bold text-on-surface">Transparencia</p>
-            </div>
-          </div>
-          
-          <!-- Item 6 -->
-          <div class="w-full flex-shrink-0 px-4 carousel-item">
-            <div class="flex flex-col items-center justify-center p-8 h-full bg-surface-container rounded-2xl border border-white/5 hover:-translate-y-3 hover:border-secondary/30 hover:shadow-[0_15px_40px_-10px_rgba(74,142,255,0.2)] transition-all duration-300 group cursor-grab active:cursor-grabbing">
-              <div class="w-24 h-24 rounded-full bg-secondary/10 flex items-center justify-center mb-6 text-secondary group-hover:scale-110 group-hover:bg-secondary group-hover:text-on-secondary transition-all duration-500 shadow-[inset_0_0_20px_rgba(0,0,0,0.2)]">
-                <span class="material-symbols-outlined text-[48px]">precision_manufacturing</span>
-              </div>
-              <p class="font-headline-md text-2xl font-bold text-on-surface">Prolijidad</p>
-            </div>
-          </div>
-          
+          ))}
         </div>
       </div>
-      
-      <!-- Next Button -->
-      <button class="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-12 h-12 flex items-center justify-center bg-secondary text-on-secondary rounded-full hover:bg-secondary-fixed transition-transform hover:scale-110 shadow-lg translate-x-1/2" id="carousel-next" aria-label="Siguiente">
-        <span class="material-symbols-outlined text-[28px]">chevron_right</span>
+
+      <button
+        type="button"
+        class="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-12 h-12 flex items-center justify-center bg-secondary text-on-secondary rounded-full hover:bg-secondary-fixed transition-transform hover:scale-105 shadow-lg shadow-black/40 translate-x-2 md:translate-x-6 cursor-pointer"
+        id="carousel-next"
+        aria-label="Siguiente valor"
+      >
+        <span class="material-symbols-outlined text-[28px]" aria-hidden="true">chevron_right</span>
       </button>
+
+      <div class="flex justify-center items-center gap-1 mt-4" role="group" aria-label="Seleccionar valor">
+        {PILLARS.map((pillar, i) => (
+          <button
+            type="button"
+            class="carousel-dot min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer"
+            data-index={i}
+            aria-label={`Ver ${pillar.title}`}
+            aria-pressed={i === 0 ? 'true' : 'false'}
+          >
+            <span class={`block h-2.5 rounded-full transition-all duration-300 ${i === 0 ? 'w-7 bg-secondary' : 'w-2.5 bg-white/25'}`}></span>
+          </button>
+        ))}
+      </div>
     </div>
   </div>
 </section>
 
 <script>
-  import gsap from "gsap";
-  import { ScrollTrigger } from "gsap/ScrollTrigger";
-  
-  gsap.registerPlugin(ScrollTrigger);
-  
-  gsap.from(".gs-why-header", {
-    scrollTrigger: {
-      trigger: "#por-que",
-      start: "top 85%",
-    },
-    y: 30,
-    opacity: 0,
-    duration: 1,
-    ease: "power3.out"
-  });
-
-  // Carousel Logic
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const track = document.getElementById('carousel-track');
-  const items = document.querySelectorAll('.carousel-item');
+  const viewport = document.getElementById('carousel-viewport');
+  const items = document.querySelectorAll<HTMLElement>('.carousel-item');
   const prevBtn = document.getElementById('carousel-prev');
   const nextBtn = document.getElementById('carousel-next');
-  const container = document.querySelector('.gs-carousel-container');
-  
+  const dots = document.querySelectorAll<HTMLButtonElement>('.carousel-dot');
+  const container = document.querySelector('.carousel-root');
+
   if (track && items.length > 0) {
-    let currentIndex = 0;
-    
-    function getItemsPerView() {
-      return 1;
-    }
-    
-    let itemsPerView = getItemsPerView();
-    let maxIndex = Math.max(0, items.length - itemsPerView);
-    
-    window.addEventListener('resize', () => {
-      itemsPerView = getItemsPerView();
-      maxIndex = Math.max(0, items.length - itemsPerView);
-      if (currentIndex > maxIndex) currentIndex = maxIndex;
-      updateCarousel(0); // instant update on resize
-    });
-    
-    function updateCarousel(duration = 0.5) {
-      const itemWidth = (items[0] as HTMLElement).offsetWidth;
-      gsap.to(track, {
-        x: -(currentIndex * itemWidth),
-        duration: duration,
-        ease: "power2.inOut"
+    let idx = 0;
+    let timer: ReturnType<typeof setInterval> | null = null;
+
+    const render = (offsetPx = 0, animate = !prefersReducedMotion) => {
+      track.style.transitionDuration = animate ? '350ms' : '0ms';
+      track.style.transform = `translate3d(${-(idx * items[0].offsetWidth) + offsetPx}px, 0, 0)`;
+    };
+
+    const goTo = (nextIdx: number, animate = !prefersReducedMotion) => {
+      idx = (nextIdx + items.length) % items.length;
+      render(0, animate);
+      dots.forEach((dot, i) => {
+        const active = i === idx;
+        dot.setAttribute('aria-pressed', String(active));
+        const pill = dot.querySelector('span');
+        pill?.classList.toggle('w-7', active);
+        pill?.classList.toggle('bg-secondary', active);
+        pill?.classList.toggle('w-2.5', !active);
+        pill?.classList.toggle('bg-white/25', !active);
       });
-    }
-    
-    function next() {
-      currentIndex++;
-      if (currentIndex > maxIndex) {
-        currentIndex = 0; // loop back to start
+    };
+
+    const stop = () => {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
       }
-      updateCarousel();
+    };
+    const start = () => {
+      if (prefersReducedMotion) return;
+      stop();
+      timer = setInterval(() => goTo(idx + 1), 3500);
+    };
+
+    window.addEventListener('resize', () => render(0, false));
+    prevBtn?.addEventListener('click', () => { goTo(idx - 1); start(); });
+    nextBtn?.addEventListener('click', () => { goTo(idx + 1); start(); });
+    dots.forEach((d) =>
+      d.addEventListener('click', () => {
+        const target = Number(d.dataset.index);
+        if (!Number.isNaN(target)) { goTo(target); start(); }
+      })
+    );
+
+    if (viewport) {
+      let pid: number | null = null;
+      let startX = 0;
+      let startY = 0;
+      let dx = 0;
+      let horizontal: boolean | null = null;
+
+      const reset = () => {
+        pid = null;
+        dx = 0;
+        horizontal = null;
+        render(0, true);
+        start();
+      };
+
+      viewport.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        pid = e.pointerId;
+        startX = e.clientX;
+        startY = e.clientY;
+        dx = 0;
+        horizontal = null;
+        stop();
+      });
+
+      viewport.addEventListener('pointermove', (e) => {
+        if (pid !== e.pointerId) return;
+        const moveX = e.clientX - startX;
+        const moveY = e.clientY - startY;
+        if (horizontal === null && (Math.abs(moveX) > 8 || Math.abs(moveY) > 8)) {
+          horizontal = Math.abs(moveX) > Math.abs(moveY);
+          if (horizontal) viewport.setPointerCapture(e.pointerId);
+          else { pid = null; start(); return; }
+        }
+        if (horizontal) {
+          dx = moveX;
+          render(dx, false);
+        }
+      });
+
+      viewport.addEventListener('pointerup', (e) => {
+        if (pid !== e.pointerId) return;
+        if (horizontal && Math.abs(dx) > 45) goTo(dx < 0 ? idx + 1 : idx - 1);
+        else render(0, true);
+        pid = null;
+        dx = 0;
+        horizontal = null;
+        start();
+      });
+
+      viewport.addEventListener('pointercancel', reset);
+      viewport.addEventListener('lostpointercapture', () => { if (pid !== null) reset(); });
     }
-    
-    function prev() {
-      currentIndex--;
-      if (currentIndex < 0) {
-        currentIndex = maxIndex; // loop to end
-      }
-      updateCarousel();
-    }
-    
-    prevBtn?.addEventListener('click', () => {
-      prev();
-      resetAutoPlay();
-    });
-    
-    nextBtn?.addEventListener('click', () => {
-      next();
-      resetAutoPlay();
-    });
-    
-    // Autoplay every 2 seconds
-    let autoPlayTimer = setInterval(next, 2000);
-    
-    function resetAutoPlay() {
-      clearInterval(autoPlayTimer);
-      autoPlayTimer = setInterval(next, 2000);
-    }
-    
-    // Pause on hover
-    container?.addEventListener('mouseenter', () => clearInterval(autoPlayTimer));
-    container?.addEventListener('mouseleave', () => resetAutoPlay());
-    
-    // Animate entire carousel entrance
-    gsap.from(".gs-carousel-container", {
-      scrollTrigger: {
-        trigger: "#por-que",
-        start: "top 80%",
-      },
-      y: 40,
-      opacity: 0,
-      duration: 0.8,
-      ease: "power3.out"
-    });
+
+    container?.addEventListener('mouseenter', stop);
+    container?.addEventListener('mouseleave', start);
+    container?.addEventListener('focusin', stop);
+    container?.addEventListener('focusout', start);
+    start();
   }
 </script>

@@ -3,7 +3,7 @@
 Este documento sirve como referencia de contexto para futuras sesiones de desarrollo y asistencia automatizada.
 
 ## Estado Actual
-El proyecto es una landing page de servicios integrales para "JPVS". Fue inicialmente maquetada con Stitch AI y posteriormente iterada de forma intensiva con Astro, Tailwind CSS (v4) y GSAP. El objetivo principal es ofrecer una conversión rápida mediante contacto por WhatsApp/Llamada.
+El proyecto es una landing page estática de servicios integrales para "JPVS" en Cauquenes (`https://jpvs.cl`), construida con Astro, Tailwind CSS (v4) y JavaScript/CSS nativo (cero dependencias JS en runtime). El objetivo principal es ofrecer conversión en los mínimos clics posibles mediante WhatsApp y llamada directa.
 
 ## Decisiones Técnicas Claves para Agentes
 Al trabajar en este proyecto, sigue estas reglas:
@@ -23,7 +23,7 @@ Al trabajar en este proyecto, sigue estas reglas:
    - Las tarjetas y contenedores usan `bg-surface-container` (transparencias RGBA) que crean un efecto sutil de *glassmorphism*.
 
 4. **Carrusel Interactivo:**
-   - El componente de "Por qué elegirme" (`WhyChooseMe.astro`) es un carrusel programado directamente con JavaScript y GSAP. Muestra exactamente **1 tarjeta a la vez** y las tarjetas son full width (`w-full`). No incorpores librerías de terceros (como Swiper), mantén la lógica nativa existente.
+   - El componente de "Por qué elegirme" (`WhyChooseMe.astro`) es un carrusel nativo con CSS `transform` y Pointer Events (soporte táctil/swipe + indicadores de salto). Muestra exactamente **1 tarjeta a la vez** full width (`w-full`), sin librerías externas.
 
 5. **Rutas Dinámicas:**
    - El ecosistema incluye la landing y páginas hijas para cada servicio detallado generadas mediante `getStaticPaths` en la ruta `src/pages/servicios/[servicio].astro`.

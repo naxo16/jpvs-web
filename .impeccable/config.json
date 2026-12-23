@@ -1,0 +1,38 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-23T02:24:59.752Z",
+        "reason": "Pre-existing brand body font documented in CONTEXT.md and global.css"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "barlow condensed",
+        "createdAt": "2026-12-23T02:24:59.826Z",
+        "reason": "Pre-existing brand display/headline font documented in CONTEXT.md and global.css"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "inter",
+        "createdAt": "2026-12-23T02:24:59.903Z",
+        "reason": "Pre-existing brand body font documented in CONTEXT.md and global.css"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "material symbols outlined",
+        "createdAt": "2026-12-23T02:24:59.978Z",
+        "reason": "Pre-existing icon font required across components and documented in docs/lifecycle/standards.md"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "barlow condensed fallback",
+        "createdAt": "2026-12-23T02:44:01.097Z",
+        "reason": "Metric-matched local fallback font-face for Barlow Condensed to eliminate web-font CLS (0.067 -> 0.002)"
+      }
+    ]
+  }
+}

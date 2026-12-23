@@ -11,9 +11,14 @@ import Coverage from '../components/Coverage.astro';
 import FAQ from '../components/FAQ.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
+import { buildFaqSchema } from '../data/schema';
 ---
 
-<Layout title="JPVS Gasfiter | Gasfitería y Servicios en Cauquenes">
+<Layout
+  title="JPVS Gasfiter | Gasfitería y Servicios en Cauquenes"
+  preloadHeroImage={true}
+  jsonLd={[buildFaqSchema()]}
+>
   <Navbar />
   <main>
     <Hero />

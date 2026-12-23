@@ -1,71 +1,61 @@
 ---
+import { SITE } from '../data/site';
+
+const highlights = [
+  '6 años de experiencia',
+  'Atención a emergencias',
+  'Disponible fines de semana',
+  'Emisión de boleta',
+];
+
+const commitments = [
+  {
+    icon: 'gpp_good',
+    title: 'Transparencia Total',
+    desc: 'Presupuesto claro antes de iniciar y explicación detallada del trabajo realizado.',
+  },
+  {
+    icon: 'build',
+    title: 'Trabajo Terminado',
+    desc: 'No dejo trabajos a medias. Reviso, limpio y verifico antes de finalizar.',
+  },
+];
 ---
 <section class="py-section-gap-mobile md:py-section-gap-desktop bg-surface border-b border-white/10" id="sobre-mi">
-  <div class="max-w-[1200px] mx-auto px-grid-gutter grid grid-cols-1 md:grid-cols-2 gap-12 items-center gs-about-section">
-    <div class="gs-about-text">
-      <h2 class="font-headline-lg text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-on-surface mb-6">Sobre Mí</h2>
+  <div class="max-w-[1200px] mx-auto px-grid-gutter grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+    <div data-reveal>
+      <h2 class="font-headline-lg text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-on-surface mb-6">
+        Sobre Mí
+      </h2>
       <p class="font-body-lg text-body-lg text-on-surface-variant mb-4">
-        Soy un profesional independiente con más de 6 años de experiencia dedicado a brindar soluciones de mantenimiento, reparación y construcción en Cauquenes y sus alrededores.
+        Soy un profesional independiente con más de 6 años de experiencia dedicado a brindar soluciones de mantenimiento, reparación y construcción en {SITE.city} y sus alrededores.
       </p>
       <p class="font-body-md text-body-md text-on-surface-variant mb-6">
         Mi enfoque se basa en la puntualidad, limpieza, responsabilidad, rapidez, transparencia y prolijidad. Me comprometo a ofrecer un servicio de calidad, donde nunca utilizo repuestos reciclados sin informar al cliente, no dejo trabajos a medias y respeto siempre los plazos acordados.
       </p>
       <ul class="space-y-3 font-body-md text-on-surface">
-        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary">check_circle</span> 6 años de experiencia</li>
-        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary">check_circle</span> Atención a emergencias</li>
-        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary">check_circle</span> Disponible fines de semana</li>
-        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary">check_circle</span> Emisión de boleta</li>
+        {highlights.map((item) => (
+          <li class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-secondary" aria-hidden="true">check_circle</span>
+            {item}
+          </li>
+        ))}
       </ul>
     </div>
-    
-    <div class="bg-surface-container p-8 rounded-2xl border border-white/10 gs-about-card">
+
+    <div class="bg-surface-container p-8 rounded-2xl border border-white/10" data-reveal>
       <h3 class="font-headline-md text-2xl md:text-3xl font-bold text-on-surface mb-4">Mi Compromiso</h3>
       <ul class="space-y-4">
-        <li class="flex items-start gap-3">
-          <span class="material-symbols-outlined text-secondary mt-1">gpp_good</span>
-          <div>
-            <p class="font-bold text-on-surface">Transparencia Total</p>
-            <p class="font-body-md text-on-surface-variant text-sm">Presupuesto claro antes de iniciar y explicación detallada del trabajo realizado.</p>
-          </div>
-        </li>
-        <li class="flex items-start gap-3">
-          <span class="material-symbols-outlined text-secondary mt-1">build</span>
-          <div>
-            <p class="font-bold text-on-surface">Trabajo Terminado</p>
-            <p class="font-body-md text-on-surface-variant text-sm">No dejo trabajos a medias. Reviso, limpio y verifico antes de finalizar.</p>
-          </div>
-        </li>
+        {commitments.map((item) => (
+          <li class="flex items-start gap-3">
+            <span class="material-symbols-outlined text-secondary mt-1" aria-hidden="true">{item.icon}</span>
+            <div>
+              <p class="font-bold text-on-surface">{item.title}</p>
+              <p class="font-body-md text-on-surface-variant text-sm">{item.desc}</p>
+            </div>
+          </li>
+        ))}
       </ul>
     </div>
   </div>
 </section>
-
-<script>
-  import gsap from "gsap";
-  import { ScrollTrigger } from "gsap/ScrollTrigger";
-  
-  gsap.registerPlugin(ScrollTrigger);
-  
-  gsap.from(".gs-about-text", {
-    scrollTrigger: {
-      trigger: ".gs-about-section",
-      start: "top 80%",
-    },
-    x: -50,
-    opacity: 0,
-    duration: 1,
-    ease: "power3.out"
-  });
-  
-  gsap.from(".gs-about-card", {
-    scrollTrigger: {
-      trigger: ".gs-about-section",
-      start: "top 80%",
-    },
-    x: 50,
-    opacity: 0,
-    duration: 1,
-    ease: "power3.out",
-    delay: 0.3
-  });
-</script>

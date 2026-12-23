@@ -1,0 +1,13 @@
+# Redirecciones permanentes desde antiguas rutas separadas hacia la landing page
+/sobre-mi /#sobre-mi 301
+/sobre-mi/ /#sobre-mi 301
+/servicios /#servicios 301
+/servicios/ /#servicios 301
+/metodologia /#metodologia 301
+/metodologia/ /#metodologia 301
+/proyectos /#proyectos 301
+/proyectos/ /#proyectos 301
+/faq /#faq 301
+/faq/ /#faq 301
+/contacto /#contacto 301
+/contacto/ /#contacto 301

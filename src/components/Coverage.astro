@@ -1,60 +1,41 @@
 ---
+import { SITE } from '../data/site';
+
+const zones = [`Zona urbana de ${SITE.city}`, 'Zonas rurales cercanas', 'Sectores aledaños'];
 ---
 <section class="py-section-gap-mobile md:py-section-gap-desktop bg-surface-container-lowest border-b border-white/10" id="cobertura">
-  <div class="max-w-[1200px] mx-auto px-grid-gutter flex flex-col md:flex-row items-center gap-12 gs-coverage-section">
-    <div class="w-full md:w-1/2 gs-coverage-text">
-      <h2 class="font-headline-lg text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-on-surface mb-4">Zona de Cobertura</h2>
-      <p class="font-body-lg text-on-surface-variant mb-6">Atendemos con rapidez y eficiencia en la ciudad de <strong class="text-secondary">Cauquenes y sus alrededores</strong>.</p>
+  <div class="max-w-[1200px] mx-auto px-grid-gutter flex flex-col md:flex-row items-center gap-12">
+    <div class="w-full md:w-1/2" data-reveal>
+      <h2 class="font-headline-lg text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-on-surface mb-4">
+        Zona de Cobertura
+      </h2>
+      <p class="font-body-lg text-on-surface-variant mb-6">
+        Atendemos con rapidez y eficiencia en la ciudad de <strong class="text-secondary">{SITE.city} y sus alrededores</strong>.
+      </p>
       <ul class="space-y-2 text-on-surface-variant font-body-md">
-        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary">location_on</span> Zona urbana de Cauquenes</li>
-        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary">location_on</span> Zonas rurales cercanas</li>
-        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary">location_on</span> Sectores aledaños</li>
+        {zones.map((zone) => (
+          <li class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-secondary" aria-hidden="true">location_on</span>
+            {zone}
+          </li>
+        ))}
       </ul>
     </div>
-    
-    <div class="w-full md:w-1/2 bg-surface-container h-80 md:h-96 rounded-2xl border border-white/10 flex items-center justify-center flex-col text-on-surface-variant gs-coverage-map relative overflow-hidden group shadow-[0_0_30px_rgba(185,199,228,0.05)]">
-      <!-- Overlay para mantener estética oscura que se desvanece al interactuar -->
+
+    <div
+      data-reveal
+      class="w-full md:w-1/2 bg-surface-container h-80 md:h-96 rounded-2xl border border-white/10 flex items-center justify-center text-on-surface-variant relative overflow-hidden group shadow-xl shadow-black/40"
+    >
       <div class="absolute inset-0 bg-secondary/10 pointer-events-none z-10 transition-opacity duration-500 group-hover:opacity-0"></div>
-      <!-- Mapa gratuito de Google Maps (no requiere API key ni cobros) adaptado a Dark Mode -->
-      <iframe 
-        title="Mapa de Cauquenes, Chile"
-        src="https://maps.google.com/maps?q=Cauquenes,Chile&t=&z=13&ie=UTF8&iwloc=&output=embed" 
-        class="w-full h-full relative z-0" 
-        style="border:0; filter: invert(90%) hue-rotate(180deg) contrast(85%);" 
-        allowfullscreen="" 
-        loading="lazy" 
-        referrerpolicy="no-referrer-when-downgrade">
-      </iframe>
+      <iframe
+        title={`Mapa de ${SITE.city}, Chile`}
+        src="https://maps.google.com/maps?q=Cauquenes,Chile&t=&z=13&ie=UTF8&iwloc=&output=embed"
+        class="w-full h-full relative z-0"
+        style="border:0; filter: invert(90%) hue-rotate(180deg) contrast(85%);"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
     </div>
   </div>
 </section>
-
-<script>
-  import gsap from "gsap";
-  import { ScrollTrigger } from "gsap/ScrollTrigger";
-  
-  gsap.registerPlugin(ScrollTrigger);
-  
-  gsap.from(".gs-coverage-text", {
-    scrollTrigger: {
-      trigger: ".gs-coverage-section",
-      start: "top 80%",
-    },
-    x: -50,
-    opacity: 0,
-    duration: 1,
-    ease: "power3.out"
-  });
-  
-  gsap.from(".gs-coverage-map", {
-    scrollTrigger: {
-      trigger: ".gs-coverage-section",
-      start: "top 80%",
-    },
-    x: 50,
-    opacity: 0,
-    duration: 1,
-    ease: "power3.out",
-    delay: 0.2
-  });
-</script>

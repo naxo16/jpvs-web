@@ -59,10 +59,10 @@
 
   --font-body-lg: 'Inter', sans-serif;
   --font-body-md: 'Inter', sans-serif;
-  --font-headline-md: 'Barlow Condensed', sans-serif;
-  --font-headline-lg-mobile: 'Barlow Condensed', sans-serif;
-  --font-headline-lg: 'Barlow Condensed', sans-serif;
-  --font-display-lg: 'Barlow Condensed', sans-serif;
+  --font-headline-md: 'Barlow Condensed', 'Barlow Condensed Fallback', sans-serif;
+  --font-headline-lg-mobile: 'Barlow Condensed', 'Barlow Condensed Fallback', sans-serif;
+  --font-headline-lg: 'Barlow Condensed', 'Barlow Condensed Fallback', sans-serif;
+  --font-display-lg: 'Barlow Condensed', 'Barlow Condensed Fallback', sans-serif;
   --font-label-sm: 'Inter', sans-serif;
 
   --text-body-lg: 22px;
@@ -88,17 +88,77 @@
   --text-label-sm--font-weight: 500;
 }
 
+@font-face {
+  font-family: 'Barlow Condensed Fallback';
+  src: local('Arial Narrow'), local('Arial');
+  size-adjust: 80%;
+  ascent-override: 112%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
+
 html {
   /* scroll-behavior: smooth; Removed because it breaks GSAP ScrollTrigger */
+  color-scheme: dark;
 }
 
-/* Material Symbols configuration */
+section[id] {
+  scroll-margin-top: 84px;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Subtle dark scrollbar matching Blueprint Precision */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #060911;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(173, 199, 255, 0.25);
+  border-radius: 9999px;
+  border: 2px solid #060911;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(173, 199, 255, 0.45);
+}
+
+/* Material Symbols configuration (fixed 1em box prevents CLS before font loads) */
 .material-symbols-outlined {
   font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
-/* GSAP classes */
-.fade-in {
-  opacity: 0;
-  transform: translateY(30px);
+/* Lightweight scroll reveal (zero layout shift, respects reduced motion) */
+@media (prefers-reduced-motion: no-preference) {
+  .has-reveal [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .has-reveal [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
 }

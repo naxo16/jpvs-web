@@ -2,9 +2,19 @@
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
+import { buildBreadcrumbSchema } from '../data/schema';
+
+const breadcrumbSchema = buildBreadcrumbSchema([
+  { name: 'Inicio', path: '/' },
+  { name: 'Términos y Condiciones', path: '/terminos-y-condiciones/' },
+]);
 ---
 
-<Layout title="Términos y Condiciones | JPVS">
+<Layout
+  title="Términos y Condiciones | JPVS Gasfiter Cauquenes"
+  description="Términos y condiciones de contratación, visitas técnicas, presupuestos y garantía de servicios de JPVS Gasfiter en Cauquenes bajo la Ley 19.496 de Chile."
+  jsonLd={[breadcrumbSchema]}
+>
   <Navbar />
   
   <main class="pt-section-gap-mobile md:pt-section-gap-desktop pb-section-gap-mobile md:pb-section-gap-desktop min-h-[80vh]">

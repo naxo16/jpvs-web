@@ -2,67 +2,125 @@
 import Layout from '../../layouts/Layout.astro';
 import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
+import { SERVICES, SITE, waLink, type ServiceItem } from '../../data/site';
+import { buildBreadcrumbSchema, buildServiceSchema } from '../../data/schema';
 
 export function getStaticPaths() {
-  return [
-    { params: { servicio: 'gasfiteria' }, props: { title: 'Gasfitería', desc: 'Reparación de filtraciones, instalación de sanitarios, destapes y mantención de redes de agua y gas.', icon: 'plumbing' } },
-    { params: { servicio: 'soldadura' }, props: { title: 'Soldadura', desc: 'Estructuras metálicas, rejas, portones, reparaciones industriales y domésticas.', icon: 'hardware' } },
-    { params: { servicio: 'electricidad' }, props: { title: 'Electricidad Básica', desc: 'Instalación de enchufes, luminarias, detección de cortes y cableado seguro.', icon: 'electric_bolt' } },
-    { params: { servicio: 'construccion' }, props: { title: 'Construcción General', desc: 'Ampliaciones, radieres, tabiquería, pintura y terminaciones.', icon: 'home_repair_service' } },
-  ];
+  return SERVICES.map((service) => ({
+    params: { servicio: service.slug },
+    props: { service },
+  }));
 }
 
-const { servicio } = Astro.params;
-const { title, desc, icon } = Astro.props;
+interface Props {
+  service: ServiceItem;
+}
+
+const { service } = Astro.props;
+const hasProjectPhoto = service.image !== SITE.defaultImage;
 ---
 
-<Layout title={`${title} - JPVS Servicio Garantizado en Cauquenes`}>
+<Layout
+  title={service.seoTitle}
+  description={service.seoDescription}
+  keywords={service.keywords}
+  image={service.image}
+  imageAlt={service.imageAlt}
+  imageWidth={hasProjectPhoto ? 1024 : 1254}
+  imageHeight={hasProjectPhoto ? 1024 : 1254}
+  jsonLd={[
+    buildServiceSchema(service),
+    buildBreadcrumbSchema([
+      { name: 'Inicio', path: '/' },
+      { name: service.title, path: `/servicios/${service.slug}/` },
+    ]),
+  ]}
+>
   <Navbar />
-  
-  <main class="min-h-screen pt-32 pb-24 px-grid-gutter relative overflow-hidden">
-    <!-- Glow effect -->
-    <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-secondary/10 rounded-full blur-[120px] pointer-events-none"></div>
 
+  <main class="min-h-screen pt-24 pb-24 px-grid-gutter relative overflow-hidden">
     <div class="max-w-[1200px] mx-auto relative z-10">
       <div class="mb-12">
-        <a href="/servicios" class="inline-flex items-center gap-2 text-secondary hover:text-white transition-colors mb-8 font-body-md">
-          <span class="material-symbols-outlined">arrow_back</span> Volver a servicios
+        <a href="/#servicios" class="inline-flex items-center gap-2 text-secondary hover:text-white transition-colors mb-8 font-body-md">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span> Volver a servicios
         </a>
-        
+
         <div class="flex items-center gap-4 mb-6">
-          <div class="w-16 h-16 rounded-2xl bg-surface-container border border-secondary flex items-center justify-center text-secondary shadow-[0_0_20px_rgba(173,199,255,0.2)]">
-            <span class="material-symbols-outlined text-[32px]">{icon}</span>
+          <div class="w-16 h-16 rounded-2xl bg-surface-container border border-secondary flex items-center justify-center text-secondary shadow-lg shadow-black/40">
+            <span class="material-symbols-outlined text-[32px]" aria-hidden="true">{service.icon}</span>
           </div>
-          <h1 class="font-display-lg text-4xl md:text-5xl text-on-surface">{title}</h1>
+          <h1 class="font-display-lg text-4xl md:text-5xl text-on-surface">
+            {service.title} en {SITE.city}
+          </h1>
         </div>
-        <p class="font-body-lg text-on-surface-variant max-w-2xl">{desc}</p>
+        <p class="font-body-lg text-on-surface-variant max-w-2xl">{service.desc}</p>
       </div>
 
-      <div class="bg-surface-container rounded-[2rem] border border-white/10 p-12 text-center my-16 shadow-2xl">
-        <span class="material-symbols-outlined text-6xl text-white/20 mb-4 block">photo_library</span>
-        <h2 class="font-headline-md text-2xl text-on-surface mb-2">Galería de Trabajos - Próximamente</h2>
-        <p class="font-body-md text-on-surface-variant max-w-md mx-auto">
-          Estamos preparando una selección de fotos del "Antes y Después" para mostrarte la calidad de los trabajos realizados en {title.toLowerCase()}.
-        </p>
-      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start mb-16">
+        <section class="bg-surface-container rounded-2xl border border-white/10 p-8 shadow-xl">
+          <h2 class="font-headline-lg text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-on-surface mb-6">
+            ¿Qué Incluye?
+          </h2>
+          <ul class="space-y-4 font-body-md text-on-surface-variant">
+            {service.tasks.map((task) => (
+              <li class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-secondary mt-1 shrink-0" aria-hidden="true">check_circle</span>
+                <span>{task}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
 
-      <!-- Placeholder grid where they will upload photos -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 opacity-30 pointer-events-none">
-        <div class="aspect-square bg-surface border border-white/5 rounded-2xl flex items-center justify-center flex-col gap-2">
-          <span class="material-symbols-outlined text-3xl">image</span>
-          <span class="font-label-sm">Espacio para foto</span>
-        </div>
-        <div class="aspect-square bg-surface border border-white/5 rounded-2xl flex items-center justify-center flex-col gap-2">
-          <span class="material-symbols-outlined text-3xl">image</span>
-          <span class="font-label-sm">Espacio para foto</span>
-        </div>
-        <div class="aspect-square bg-surface border border-white/5 rounded-2xl flex items-center justify-center flex-col gap-2">
-          <span class="material-symbols-outlined text-3xl">image</span>
-          <span class="font-label-sm">Espacio para foto</span>
-        </div>
+        <section class="bg-surface-container rounded-2xl border border-white/10 p-8 shadow-xl flex flex-col gap-6">
+          {hasProjectPhoto && (
+            <div class="overflow-hidden rounded-xl border border-white/10 aspect-[4/3]">
+              <picture>
+                {service.webpSrcset && (
+                  <source type="image/webp" srcset={service.webpSrcset} sizes="(max-width: 768px) 92vw, 560px" />
+                )}
+                <img
+                  src={service.image}
+                  alt={service.imageAlt}
+                  width="900"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-cover"
+                />
+              </picture>
+            </div>
+          )}
+
+          <div>
+            <h2 class="font-headline-lg text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-on-surface mb-4">
+              Garantía {SITE.shortName}
+            </h2>
+            <p class="font-body-md text-on-surface-variant mb-6">
+              Cada trabajo en <strong class="text-secondary">{SITE.city} y alrededores</strong> se realiza con evaluación previa en terreno, presupuesto claro antes de comenzar, entrega limpia y emisión de boleta de honorarios.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4">
+              <a
+                href={waLink(service.waText)}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 min-h-[48px] bg-[#25D366] text-[#0B0F19] px-6 py-3.5 rounded-xl font-headline-md text-body-lg font-extrabold hover:bg-[#20b858] transition-colors shadow-lg shadow-black/40"
+              >
+                <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+                Cotizar por WhatsApp
+              </a>
+              <a
+                href={`tel:${SITE.phoneRaw}`}
+                class="inline-flex items-center justify-center gap-2 min-h-[48px] bg-transparent border-2 border-secondary text-secondary px-6 py-3.5 rounded-xl font-headline-md text-body-lg font-bold hover:bg-secondary/10 transition-colors"
+              >
+                <span class="material-symbols-outlined" aria-hidden="true">call</span>
+                {SITE.phoneDisplay}
+              </a>
+            </div>
+          </div>
+        </section>
       </div>
     </div>
   </main>
-  
+
   <Footer />
 </Layout>

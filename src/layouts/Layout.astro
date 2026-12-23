@@ -1,84 +1,153 @@
 ---
 import '../styles/global.css';
 import WhatsAppFAB from '../components/WhatsAppFAB.astro';
+import { SITE } from '../data/site';
+import { buildSchemaGraph } from '../data/schema';
 
 interface Props {
   title: string;
   description?: string;
+  keywords?: string;
+  image?: string;
+  imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  noindex?: boolean;
+  preloadHeroImage?: boolean;
+  jsonLd?: Record<string, unknown>[];
 }
 
-const { 
-  title, 
-  description = "JPVS Gasfiter - Servicios garantizados de gasfitería, soldadura, electricidad y construcción en Cauquenes y alrededores. Rapidez, limpieza y transparencia." 
+const {
+  title,
+  description = SITE.defaultDescription,
+  keywords = SITE.defaultKeywords,
+  image = SITE.defaultImage,
+  imageAlt = SITE.defaultImageAlt,
+  imageWidth = 1254,
+  imageHeight = 1254,
+  noindex = false,
+  preloadHeroImage = false,
+  jsonLd = [],
 } = Astro.props;
+
+const siteUrl = Astro.site ?? new URL(SITE.url);
+const normalizedPathname =
+  Astro.url.pathname === '/' ? '/' : `${Astro.url.pathname.replace(/\/+$/, '')}/`;
+const canonicalURL = new URL(normalizedPathname, siteUrl).href;
+const ogImageURL = new URL(image, siteUrl).href;
+const robotsContent = noindex
+  ? 'noindex, follow'
+  : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+
+const schemaGraph = buildSchemaGraph(jsonLd);
+const fontStylesheets = [
+  'https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap',
+  'https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap',
+];
 ---
 
 <!doctype html>
-<html lang="es" class="dark">
+<html lang="es-CL" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="generator" content={Astro.generator} />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="keywords" content="gasfiter cauquenes, gasfiteria cauquenes, soldadura cauquenes, electricista cauquenes, construccion cauquenes, jpvs gasfiter, maestro cauquenes, gasfiter a domicilio, reparaciones cauquenes" />
-    <meta name="author" content="JPVS Gasfiter" />
+    <meta name="keywords" content={keywords} />
+    <meta name="author" content={SITE.name} />
+    <meta name="robots" content={robotsContent} />
+    <meta name="googlebot" content={robotsContent} />
+    <meta name="theme-color" content="#0B0F19" />
+    <meta name="format-detection" content="telephone=yes" />
+    <meta name="generator" content={Astro.generator} />
     <meta name="google-site-verification" content="Mk63Wr_S72q6Q0gCAym26JcAiZYuYwkvEUNhnIAI5Bw" />
-    <link rel="canonical" href={Astro.url.href} />
-    
-    <!-- Open Graph / Social Media -->
+
+    {!noindex && (
+      <>
+        <link rel="canonical" href={canonicalURL} />
+        <link rel="alternate" hreflang="es-CL" href={canonicalURL} />
+        <link rel="alternate" hreflang="x-default" href={canonicalURL} />
+      </>
+    )}
+
+    <meta name="geo.region" content="CL-ML" />
+    <meta name="geo.placename" content={SITE.city} />
+    <meta name="geo.position" content={`${SITE.geo.lat};${SITE.geo.lng}`} />
+    <meta name="ICBM" content={`${SITE.geo.lat}, ${SITE.geo.lng}`} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href={SITE.defaultImage} />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CL" />
+    <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:site_name" content="JPVS Gasfiter" />
-    <meta property="og:url" content={Astro.url} />
-    <meta property="og:image" content="https://jpvs-web.renkaidev.workers.dev/assets/JPVS.jpg" />
-    
-    <!-- Schema.org para Negocio Local -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Plumber",
-        "name": "JPVS Gasfiter",
-        "image": "https://www.instagram.com/jpvs_gasfiter/",
-        "description": "Servicios integrales de gasfitería, soldadura, electricidad y construcción en Cauquenes.",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Cauquenes",
-          "addressRegion": "Maule",
-          "addressCountry": "CL"
-        },
-        "telephone": "+56975365503",
-        "url": "https://www.instagram.com/jpvs_gasfiter/",
-        "priceRange": "$$",
-        "areaServed": {
-          "@type": "City",
-          "name": "Cauquenes"
-        }
-      }
-    </script>
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript>
-      <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    </noscript>
-    
-    <!-- Material Symbols -->
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap">
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript>
-      <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
-    </noscript>
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={ogImageURL} />
+    <meta property="og:image:secure_url" content={ogImageURL} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content={String(imageWidth)} />
+    <meta property="og:image:height" content={String(imageHeight)} />
+    <meta property="og:image:alt" content={imageAlt} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+
+    {preloadHeroImage && (
+      <link
+        rel="preload"
+        as="image"
+        type="image/webp"
+        imagesrcset="/assets/JPVS-480.webp 480w, /assets/JPVS-800.webp 800w"
+        imagesizes="(max-width: 768px) 92vw, 460px"
+        fetchpriority="high"
+      />
+    )}
+
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(schemaGraph)} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    {fontStylesheets.map((href) => (
+      <>
+        <link rel="preload" as="style" href={href} />
+        <link href={href} rel="stylesheet" media="print" onload="this.media='all'" />
+        <noscript><link href={href} rel="stylesheet" /></noscript>
+      </>
+    ))}
   </head>
-  <body class="bg-gradient-to-br from-[#0B0F19] via-[#0A101C] to-[#04060A] min-h-screen text-on-surface font-body-md antialiased selection:bg-secondary selection:text-on-secondary">
+  <body class="bg-gradient-to-br from-[#0B0F19] via-[#0A101C] to-[#04060A] min-h-screen text-on-surface font-body-md antialiased selection:bg-secondary selection:text-on-secondary pb-20 md:pb-0">
     <div class="overflow-x-hidden w-full relative flex flex-col min-h-screen">
       <slot />
     </div>
     <WhatsAppFAB />
+
+    <script>
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+        const targets = document.querySelectorAll<HTMLElement>('[data-reveal]');
+        if (targets.length > 0) {
+          document.documentElement.classList.add('has-reveal');
+          const io = new IntersectionObserver(
+            (entries) => {
+              for (const entry of entries) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  io.unobserve(entry.target);
+                }
+              }
+            },
+            { rootMargin: '0px 0px -10% 0px', threshold: 0.08 }
+          );
+          targets.forEach((el) => io.observe(el));
+        }
+      }
+    </script>
   </body>
 </html>
