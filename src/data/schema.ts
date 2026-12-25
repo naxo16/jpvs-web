@@ -71,6 +71,14 @@ export function buildSchemaGraph(extraNodes: Record<string, unknown>[] = []) {
     },
   };
 
+  const togusaStudio = {
+    '@type': 'ProfessionalService',
+    '@id': 'https://togusa.cl/#estudio',
+    name: 'Togusa Estudio',
+    alternateName: ['Togusa', 'Togusa Estudios', 'togusa.cl'],
+    url: 'https://togusa.cl/',
+  };
+
   const website = {
     '@type': 'WebSite',
     '@id': `${SITE.url}/#website`,
@@ -79,11 +87,13 @@ export function buildSchemaGraph(extraNodes: Record<string, unknown>[] = []) {
     description: SITE.defaultDescription,
     inLanguage: 'es-CL',
     publisher: { '@id': `${SITE.url}/#business` },
+    creator: { '@id': 'https://togusa.cl/#estudio' },
+    author: { '@id': 'https://togusa.cl/#estudio' },
   };
 
   return {
     '@context': 'https://schema.org',
-    '@graph': [business, website, ...extraNodes],
+    '@graph': [business, website, togusaStudio, ...extraNodes],
   };
 }
 

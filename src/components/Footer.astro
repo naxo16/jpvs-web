@@ -39,7 +39,18 @@ import { SERVICES, SITE } from '../data/site';
     </div>
 
     <div class="text-on-surface-variant font-body-md text-body-md text-center md:text-right">
-      © {new Date().getFullYear()} {SITE.legalName} en {SITE.city}.
+      <p>© {new Date().getFullYear()} {SITE.legalName} en {SITE.city}.</p>
+      <p class="mt-1 text-xs text-on-surface-variant">
+        Sitio web desarrollado por{' '}
+        <a
+          href="https://togusa.cl/"
+          target="_blank"
+          rel="noopener"
+          class="text-on-surface underline decoration-white/30 hover:text-secondary hover:decoration-secondary transition-colors"
+        >
+          Togusa Estudio (togusa.cl)
+        </a>.
+      </p>
     </div>
   </div>
 </footer>

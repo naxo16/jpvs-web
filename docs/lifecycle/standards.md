@@ -39,3 +39,4 @@ Este documento describe las directrices, estándares de calidad y conexiones arq
   - Al tratarse de un sitio web de servicios comerciales para clientes particulares, no existen rutas privadas de administración ni endpoints que expongan datos de usuarios (principio de privacidad por diseño).
 - **Optimización Universal de Despliegue:**
   - Configuración de Astro con `site: 'https://jpvs.cl'`, `output: 'static'`, `build.format: 'directory'` y `trailingSlash: 'ignore'`. Cada ruta genera `dist/[ruta]/index.html`, permitiendo despliegues limpios en Cloudflare Pages/Workers, Vercel, Netlify, GitHub Pages, Apache, Nginx o Docker.
+  - Despliegue en **Cloudflare Workers (Static Assets)** mediante `wrangler.jsonc` apuntando `assets.directory` a `./dist` con `html_handling: "auto-trailing-slash"` y `not_found_handling: "404-page"`, evitando el adaptador SSR innecesario y preservando el soporte nativo de `public/_headers`, `public/_redirects` y `dist/404.html`.
